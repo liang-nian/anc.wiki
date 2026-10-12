@@ -159,8 +159,8 @@ x'(0)
 x'(-1)
 &=0\\
 \mathbf{w}(1)
-&=\begin{bmatrix}0\\0\end{bmatrix}+\frac{1}{2}\cdot 1\cdot\begin{bmatrix}1\\0\end{bmatrix}
-=\begin{bmatrix}1/2\\0\end{bmatrix}
+&=\begin{bmatrix}0 \cr 0\end{bmatrix}+\frac{1}{2}\cdot 1\cdot\begin{bmatrix}1 \cr 0\end{bmatrix}
+=\begin{bmatrix}1/2 \cr 0\end{bmatrix}
 \end{aligned}
 $$
 
@@ -179,8 +179,8 @@ x'(1)
 x'(0)
 &=1\\
 \mathbf{w}(2)
-&=\begin{bmatrix}1/2\\0\end{bmatrix}+\frac{1}{2}\cdot\frac{1}{2}\cdot\begin{bmatrix}3/2\\1\end{bmatrix}
-=\begin{bmatrix}7/8\\1/4\end{bmatrix}
+&=\begin{bmatrix}1/2 \cr 0\end{bmatrix}+\frac{1}{2}\cdot\frac{1}{2}\cdot\begin{bmatrix}3/2 \cr 1\end{bmatrix}
+=\begin{bmatrix}7/8 \cr 1/4\end{bmatrix}
 \end{aligned}
 $$
 
@@ -201,8 +201,8 @@ x'(2)
 x'(1)
 &=\frac{3}{2}\\
 \mathbf{w}(3)
-&=\begin{bmatrix}7/8\\1/4\end{bmatrix}+\frac{1}{2}\cdot\Bigl(-\frac{3}{8}\Bigr)\cdot\begin{bmatrix}3/2\\3/2\end{bmatrix}
-=\begin{bmatrix}19/32\\-1/32\end{bmatrix}
+&=\begin{bmatrix}7/8 \cr 1/4\end{bmatrix}+\frac{1}{2}\cdot\Bigl(-\frac{3}{8}\Bigr)\cdot\begin{bmatrix}3/2 \cr 3/2\end{bmatrix}
+=\begin{bmatrix}19/32 \cr -1/32\end{bmatrix}
 \end{aligned}
 $$
 

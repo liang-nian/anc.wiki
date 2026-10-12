@@ -384,7 +384,7 @@ $$
 
 $$
 E\left[
-\begin{bmatrix}\cos(\omega n)\\ \sin(\omega n)\end{bmatrix}
+\begin{bmatrix}\cos(\omega n) \cr \sin(\omega n)\end{bmatrix}
 \begin{bmatrix}\cos(\omega n)&\sin(\omega n)\end{bmatrix}
 \right]
 =\frac{1}{2}\mathbf{I}

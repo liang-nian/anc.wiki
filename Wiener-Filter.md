@@ -149,7 +149,7 @@ $$
 Stack the desired samples and the reference vectors at those instants into matrices:
 
 $$
-\mathbf{d}=\begin{bmatrix}d(M-1)\\ d(M)\\ \vdots\\ d(N-1)\end{bmatrix},\qquad
+\mathbf{d}=\begin{bmatrix}d(M-1) \cr d(M) \cr \vdots \cr d(N-1)\end{bmatrix},\qquad
 \mathbf{X}=\begin{bmatrix}
 \mathbf{x}^{\mathsf T}(M-1)\\
 \mathbf{x}^{\mathsf T}(M)\\
@@ -236,22 +236,22 @@ $$
 So
 
 $$
-\mathbf{R}=\begin{bmatrix}1&1/3\\1/3&1\end{bmatrix},\qquad
-\mathbf{p}=\begin{bmatrix}1/3\\1/3\end{bmatrix}
+\mathbf{R}=\begin{bmatrix}1&1/3 \cr 1/3&1\end{bmatrix},\qquad
+\mathbf{p}=\begin{bmatrix}1/3 \cr 1/3\end{bmatrix}
 $$
 
 Apply the Wiener–Hopf equation above, $\mathbf{w}_\star=\mathbf{R}^{-1}\mathbf{p}$. Invert first. $\det\mathbf{R}=8/9$,
 
 $$
-\mathbf{R}^{-1}=\frac{9}{8}\begin{bmatrix}1&-1/3\\-1/3&1\end{bmatrix}
-=\begin{bmatrix}9/8&-3/8\\-3/8&9/8\end{bmatrix}
+\mathbf{R}^{-1}=\frac{9}{8}\begin{bmatrix}1&-1/3 \cr -1/3&1\end{bmatrix}
+=\begin{bmatrix}9/8&-3/8 \cr -3/8&9/8\end{bmatrix}
 $$
 
 $$
 \mathbf{w}_\star=\mathbf{R}^{-1}\mathbf{p}
-=\begin{bmatrix}9/8&-3/8\\-3/8&9/8\end{bmatrix}
-\begin{bmatrix}1/3\\1/3\end{bmatrix}
-=\begin{bmatrix}1/4\\1/4\end{bmatrix}
+=\begin{bmatrix}9/8&-3/8 \cr -3/8&9/8\end{bmatrix}
+\begin{bmatrix}1/3 \cr 1/3\end{bmatrix}
+=\begin{bmatrix}1/4 \cr 1/4\end{bmatrix}
 $$
 
 The minimum mean-square error uses the substituted expression:
@@ -260,7 +260,7 @@ $$
 \begin{aligned}
 J_{\min}
 &=\sigma_d^2-\mathbf{p}^{\mathsf T}\mathbf{R}^{-1}\mathbf{p}\\
-&=\frac{1}{3}-\begin{bmatrix}1/3&1/3\end{bmatrix}\begin{bmatrix}1/4\\1/4\end{bmatrix}\\
+&=\frac{1}{3}-\begin{bmatrix}1/3&1/3\end{bmatrix}\begin{bmatrix}1/4 \cr 1/4\end{bmatrix}\\
 &=\frac{1}{3}-\frac{1}{6}=\frac{1}{6}
 \end{aligned}
 $$
@@ -498,19 +498,19 @@ $$
 In matrix form,
 
 $$
-\mathbf{R}=\begin{bmatrix}10000+\frac{1}{2000}&10000-\frac{1}{2000}\\10000-\frac{1}{2000}&10000+\frac{1}{2000}\end{bmatrix},\qquad
-\mathbf{p}=\begin{bmatrix}20000\\20000\end{bmatrix},\qquad
-\mathbf{w}=\begin{bmatrix}1\\1\end{bmatrix}
+\mathbf{R}=\begin{bmatrix}10000+\frac{1}{2000}&10000-\frac{1}{2000} \cr 10000-\frac{1}{2000}&10000+\frac{1}{2000}\end{bmatrix},\qquad
+\mathbf{p}=\begin{bmatrix}20000 \cr 20000\end{bmatrix},\qquad
+\mathbf{w}=\begin{bmatrix}1 \cr 1\end{bmatrix}
 $$
 
 The eigenvalues are
 
 $$
 \begin{aligned}
-\mathbf{R}\begin{bmatrix}1\\1\end{bmatrix}
-&=20000\begin{bmatrix}1\\1\end{bmatrix}\\
-\mathbf{R}\begin{bmatrix}1\\-1\end{bmatrix}
-&=\frac{1}{1000}\begin{bmatrix}1\\-1\end{bmatrix}
+\mathbf{R}\begin{bmatrix}1 \cr 1\end{bmatrix}
+&=20000\begin{bmatrix}1 \cr 1\end{bmatrix}\\
+\mathbf{R}\begin{bmatrix}1 \cr -1\end{bmatrix}
+&=\frac{1}{1000}\begin{bmatrix}1 \cr -1\end{bmatrix}
 \end{aligned}
 $$
 

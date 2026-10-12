@@ -313,9 +313,9 @@ $$
 
 $$
 \mathbf{w}
-=\begin{bmatrix}0\\0\end{bmatrix}
-+\frac{1}{2}\begin{bmatrix}5/2\\1\end{bmatrix}
-=\begin{bmatrix}5/4\\1/2\end{bmatrix}
+=\begin{bmatrix}0 \cr 0\end{bmatrix}
++\frac{1}{2}\begin{bmatrix}5/2 \cr 1\end{bmatrix}
+=\begin{bmatrix}5/4 \cr 1/2\end{bmatrix}
 $$
 
 <a id="simulation"></a>

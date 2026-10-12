@@ -122,11 +122,11 @@ y(0)
 e(0)
 &=1-0=1\\
 \mathbf{w}_{00}(1)
-&=\begin{bmatrix}0\\0\end{bmatrix}+\frac{1}{2}\cdot 1\cdot\begin{bmatrix}1\\0\end{bmatrix}
-=\begin{bmatrix}1/2\\0\end{bmatrix}\\
+&=\begin{bmatrix}0 \cr 0\end{bmatrix}+\frac{1}{2}\cdot 1\cdot\begin{bmatrix}1 \cr 0\end{bmatrix}
+=\begin{bmatrix}1/2 \cr 0\end{bmatrix}\\
 \mathbf{w}_{01}(1)
-&=\begin{bmatrix}0\\0\end{bmatrix}+\frac{1}{2}\cdot 1\cdot\begin{bmatrix}1\\0\end{bmatrix}
-=\begin{bmatrix}1/2\\0\end{bmatrix}
+&=\begin{bmatrix}0 \cr 0\end{bmatrix}+\frac{1}{2}\cdot 1\cdot\begin{bmatrix}1 \cr 0\end{bmatrix}
+=\begin{bmatrix}1/2 \cr 0\end{bmatrix}
 \end{aligned}
 $$
 
@@ -139,11 +139,11 @@ y(1)
 e(1)
 &=1-0=1\\
 \mathbf{w}_{00}(2)
-&=\begin{bmatrix}1/2\\0\end{bmatrix}+\frac{1}{2}\cdot 1\cdot\begin{bmatrix}1\\1\end{bmatrix}
-=\begin{bmatrix}1\\1/2\end{bmatrix}\\
+&=\begin{bmatrix}1/2 \cr 0\end{bmatrix}+\frac{1}{2}\cdot 1\cdot\begin{bmatrix}1 \cr 1\end{bmatrix}
+=\begin{bmatrix}1 \cr 1/2\end{bmatrix}\\
 \mathbf{w}_{01}(2)
-&=\begin{bmatrix}1/2\\0\end{bmatrix}+\frac{1}{2}\cdot 1\cdot\begin{bmatrix}-1\\1\end{bmatrix}
-=\begin{bmatrix}0\\1/2\end{bmatrix}
+&=\begin{bmatrix}1/2 \cr 0\end{bmatrix}+\frac{1}{2}\cdot 1\cdot\begin{bmatrix}-1 \cr 1\end{bmatrix}
+=\begin{bmatrix}0 \cr 1/2\end{bmatrix}
 \end{aligned}
 $$
 
@@ -291,19 +291,19 @@ When $\lambda_i>0$, this is $0<\mu\lambda_i<2$. Every eigenvalue has to satisfy 
 A two-dimensional example. Take the autocorrelation
 
 $$
-\mathbf{R}=\begin{bmatrix}4&2\\2&4\end{bmatrix}
+\mathbf{R}=\begin{bmatrix}4&2 \cr 2&4\end{bmatrix}
 $$
 
 The eigenvalues are
 
 $$
 \begin{aligned}
-\mathbf{R}\begin{bmatrix}1\\1\end{bmatrix}
-&=\begin{bmatrix}6\\6\end{bmatrix}
-=6\begin{bmatrix}1\\1\end{bmatrix}\\
-\mathbf{R}\begin{bmatrix}1\\-1\end{bmatrix}
-&=\begin{bmatrix}2\\-2\end{bmatrix}
-=2\begin{bmatrix}1\\-1\end{bmatrix}
+\mathbf{R}\begin{bmatrix}1 \cr 1\end{bmatrix}
+&=\begin{bmatrix}6 \cr 6\end{bmatrix}
+=6\begin{bmatrix}1 \cr 1\end{bmatrix}\\
+\mathbf{R}\begin{bmatrix}1 \cr -1\end{bmatrix}
+&=\begin{bmatrix}2 \cr -2\end{bmatrix}
+=2\begin{bmatrix}1 \cr -1\end{bmatrix}
 \end{aligned}
 $$
 
@@ -313,16 +313,16 @@ First take a legal step size, $\mu=1/6$. If the error lies along $\lambda=6$, wi
 
 $$
 \mathbf{v}(1)
-=\begin{bmatrix}1\\1\end{bmatrix}-\frac{1}{6}\begin{bmatrix}6\\6\end{bmatrix}
-=\begin{bmatrix}0\\0\end{bmatrix}
+=\begin{bmatrix}1 \cr 1\end{bmatrix}-\frac{1}{6}\begin{bmatrix}6 \cr 6\end{bmatrix}
+=\begin{bmatrix}0 \cr 0\end{bmatrix}
 $$
 
 The multiplier is $1-\mu\lambda_{\max}=1-1=0$, so this direction reaches 0 in one iteration. If the error lies along $\lambda=2$, with $\mathbf{v}=[1,\,-1]^{\mathsf T}$:
 
 $$
 \mathbf{v}(1)
-=\begin{bmatrix}1\\-1\end{bmatrix}-\frac{1}{6}\begin{bmatrix}2\\-2\end{bmatrix}
-=\begin{bmatrix}2/3\\-2/3\end{bmatrix}
+=\begin{bmatrix}1 \cr -1\end{bmatrix}-\frac{1}{6}\begin{bmatrix}2 \cr -2\end{bmatrix}
+=\begin{bmatrix}2/3 \cr -2/3\end{bmatrix}
 $$
 
 The multiplier is $1-(1/6)\cdot 2=2/3$, so only one third is removed.
@@ -331,8 +331,8 @@ Now take a step size past the limit, $\mu=1>1/3$:
 
 $$
 \mathbf{v}(1)
-=\begin{bmatrix}1\\1\end{bmatrix}-1\cdot\begin{bmatrix}6\\6\end{bmatrix}
-=\begin{bmatrix}-5\\-5\end{bmatrix}
+=\begin{bmatrix}1 \cr 1\end{bmatrix}-1\cdot\begin{bmatrix}6 \cr 6\end{bmatrix}
+=\begin{bmatrix}-5 \cr -5\end{bmatrix}
 $$
 
 The multiplier is $1-6=-5$. Its absolute value is greater than 1, the error is amplified, and the iteration cannot converge.
