@@ -7,6 +7,7 @@
 - [FxLMS](FxLMS)
 - [窄带 FxLMS](窄带-FxLMS)
 - [频域 FxLMS](频域-FxLMS)
+- [分块频域 FxLMS](分块频域-FxLMS)
 
 ### English
 
@@ -15,3 +16,4 @@
 - [Filtered-x LMS](Filtered-x-LMS)
 - [Narrowband FxLMS](Narrowband-FxLMS)
 - [Frequency-Domain FxLMS](Frequency-Domain-FxLMS)
+- [Partitioned Frequency-Domain FxLMS](Partitioned-Frequency-Domain-FxLMS)

@@ -2,7 +2,7 @@
 
 [English](Frequency-Domain-FxLMS) · [首页](Home)
 
-上一篇：[窄带 FxLMS](窄带-FxLMS)
+上一篇：[窄带 FxLMS](窄带-FxLMS) · 下一篇：[分块频域 FxLMS](分块频域-FxLMS)
 
 ## 目录
 
@@ -494,4 +494,4 @@ $g(m)$ 就是这一块上 $\sum_{i=0}^{M-1}e(n-M+1+i)\,x'(n-M+1+i-m)$。下一�
 
 ---
 
-上一篇：[窄带 FxLMS](窄带-FxLMS) · [English](Frequency-Domain-FxLMS) · [首页](Home)
+上一篇：[窄带 FxLMS](窄带-FxLMS) · 下一篇：[分块频域 FxLMS](分块频域-FxLMS) · [English](Frequency-Domain-FxLMS) · [首页](Home)

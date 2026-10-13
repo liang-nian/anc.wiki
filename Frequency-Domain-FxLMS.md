@@ -2,7 +2,7 @@
 
 [中文](频域-FxLMS) · [Home](Home)
 
-Previous: [Narrowband FxLMS](Narrowband-FxLMS)
+Previous: [Narrowband FxLMS](Narrowband-FxLMS) · Next: [Partitioned Frequency-Domain FxLMS](Partitioned-Frequency-Domain-FxLMS)
 
 ## Contents
 
@@ -496,4 +496,4 @@ The largest defect of a frequency-domain algorithm is latency. Avoiding time ali
 
 ---
 
-Previous: [Narrowband FxLMS](Narrowband-FxLMS) · [中文](频域-FxLMS) · [Home](Home)
+Previous: [Narrowband FxLMS](Narrowband-FxLMS) · Next: [Partitioned Frequency-Domain FxLMS](Partitioned-Frequency-Domain-FxLMS) · [中文](频域-FxLMS) · [Home](Home)
