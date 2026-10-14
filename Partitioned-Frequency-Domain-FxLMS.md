@@ -15,6 +15,7 @@ Previous: [Frequency-Domain FxLMS](Frequency-Domain-FxLMS)
 - [4. Notes](#notes)
   - [4.1 What changes when the filter is partitioned](#note-1)
   - [4.2 Why a leakage factor is worth having](#note-2)
+  - [4.3 The peak bias of LMS-type ANC](#note-3)
 
 In [frequency-domain FxLMS](Frequency-Domain-FxLMS), one DFT has to cover the whole secondary path and the whole control filter. When the path or the filter gets longer, the frame gets longer, and the latency grows with it. A simulation does not show much of that difference. On a real physical system, the extra latency costs a great deal of performance. Using frequency-domain FxLMS for ANC therefore means finding a way to cut the latency, which means cutting the block length. The model on this page is the same as before: the error sensor and the reference sensor each collect one block, the algorithm produces one block of loudspeaker output, and that block reaches the error sensor through the secondary path. The reference for this page is N. K. Rout, D. P. Das, and G. Panda, *Computationally efficient algorithm for high sampling-frequency operation of active noise control*, *Mechanical Systems and Signal Processing*, 2015, 56–57: 302–319.
 
@@ -339,6 +340,13 @@ H_{lp,c}(k)\leftarrow(1-\gamma_c)\,H_{lp,c}(k)+\mu\,G_{\mathrm{c},lp,c}(k)
 $$
 
 When the excitation gets smaller, the update term $G_{\mathrm{c},lp,c}(k)$ shrinks, leakage takes over, and the coefficients fall back quickly. That improves how the algorithm behaves.
+
+<a id="note-3"></a>
+### 4.3 The peak bias of LMS-type ANC
+
+In the frequency domain or the time domain, any LMS algorithm has one basic property: it converges strongly toward the spectral peaks, and cancellation away from those peaks gets worse. Broadband cancellation in a real sense therefore has to remove the unrelated peak bands on purpose. That is why the LMS algorithm in WebRTC AEC detects spectral peaks and excludes them.
+
+In ANC the same fact has a more practical consequence. Cancellation is usually judged on a hearing scale, in dBA, and dBA strongly suppresses low frequencies. A dBA plot alone can hide that the low frequencies are already degrading the broadband cancellation. The ANC algorithm itself runs in unweighted dB, and it sees the peak energy of each band in dB. In an ordinary physical system the low-frequency energy is very large, while the ear barely hears low-frequency noise. The cancellation number can then be high, while the dBA plot shows that reduction piled into a low-frequency band that carries almost no level on that scale, and the middle and high frequencies are barely reduced. The ear is insensitive to those low frequencies, so the number is high, the sound is poor, and the cancellation is almost impossible to hear. The target band and the amount of low-frequency energy have to be looked at together, and that low-frequency band has to be filtered out before it enters the algorithm.
 
 ---
 
