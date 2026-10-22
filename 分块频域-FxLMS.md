@@ -2,7 +2,7 @@
 
 [English](Partitioned-Frequency-Domain-FxLMS) · [首页](Home)
 
-上一篇：[频域 FxLMS](频域-FxLMS)
+上一篇：[频域 FxLMS](频域-FxLMS) · 下一篇：[卡尔曼滤波](卡尔曼滤波)
 
 ## 目录
 
@@ -344,4 +344,4 @@ $$
 
 ---
 
-上一篇：[频域 FxLMS](频域-FxLMS) · [English](Partitioned-Frequency-Domain-FxLMS) · [首页](Home)
+上一篇：[频域 FxLMS](频域-FxLMS) · 下一篇：[卡尔曼滤波](卡尔曼滤波) · [English](Partitioned-Frequency-Domain-FxLMS) · [首页](Home)

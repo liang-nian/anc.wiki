@@ -8,6 +8,7 @@
 - [窄带 FxLMS](窄带-FxLMS)
 - [频域 FxLMS](频域-FxLMS)
 - [分块频域 FxLMS](分块频域-FxLMS)
+- [卡尔曼滤波](卡尔曼滤波)
 
 ### English
 
@@ -17,3 +18,4 @@
 - [Narrowband FxLMS](Narrowband-FxLMS)
 - [Frequency-Domain FxLMS](Frequency-Domain-FxLMS)
 - [Partitioned Frequency-Domain FxLMS](Partitioned-Frequency-Domain-FxLMS)
+- [Kalman-Filter ANC](Kalman-Filter-ANC)

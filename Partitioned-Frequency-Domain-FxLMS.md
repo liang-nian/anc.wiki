@@ -2,7 +2,7 @@
 
 [中文](分块频域-FxLMS) · [Home](Home)
 
-Previous: [Frequency-Domain FxLMS](Frequency-Domain-FxLMS)
+Previous: [Frequency-Domain FxLMS](Frequency-Domain-FxLMS) · Next: [Kalman-Filter ANC](Kalman-Filter-ANC)
 
 ## Contents
 
@@ -350,4 +350,4 @@ In ANC the same fact has a more practical consequence. Cancellation is usually j
 
 ---
 
-Previous: [Frequency-Domain FxLMS](Frequency-Domain-FxLMS) · [中文](分块频域-FxLMS) · [Home](Home)
+Previous: [Frequency-Domain FxLMS](Frequency-Domain-FxLMS) · Next: [Kalman-Filter ANC](Kalman-Filter-ANC) · [中文](分块频域-FxLMS) · [Home](Home)
