@@ -121,7 +121,7 @@ $$
 x'_{qlp}(n)=\mathbf{s}_{ql}(n)*x_p(n)
 $$
 
-Its tap vector is likewise laid out over $M$ delays. Each control filter receives the contribution of every error channel
+Its tap vector is likewise laid out over $M$ samples. Each control filter receives the contribution of every error channel
 
 $$
 \mathbf{w}_{lp}(n+1)
@@ -218,7 +218,7 @@ Repository: https://github.com/liang-nian/anc.git
 
 `FxlmsCreate` builds the state from the number of references $P$, loudspeakers $L$, errors $Q$, the control-filter length $M$, the secondary-path length $M_s$, and the step size $\mu$, and it copies in the secondary-path model. Coefficients, reference delay lines, and filtered-reference delay lines are all set to 0.
 
-Control coefficients are stored at index $(lP+p)M+k$, and $k=0$ is the current tap. The secondary-path model is stored at $(qL+l)M_s+j$, and $j=0$ is the current tap. Filtered references are stored at $((qL+l)P+p)M+k$, and $k=0$ is the sample just filtered. The reference delay line is long enough to cover the longer of $M$ and $M_s$. The control filter reads the first $M$ taps, and the secondary-path model reads the first $M_s$ taps.
+Control coefficients are stored at index $(lP+p)M+k$, and $k=0$ is the current tap. The secondary-path model is stored at $(qL+l)M_s+j$, and $j=0$ is the current tap. Filtered references are stored at $((qL+l)P+p)M+k$, and $k=0$ is the sample just filtered. The reference delay line is long enough to cover the longer of $M$ and $M_s$. The control filter reads the first $M$ samples, and the secondary-path model reads the first $M_s$ samples.
 
 `FxlmsCore` is called once per sample. Inside, three steps run in order: prefilter the reference, update the coefficients with the error that was passed in, then compute the loudspeaker output with the updated coefficients.
 
@@ -272,7 +272,7 @@ $$
 
 $c_p(n)$ is the order signal, and $g_p(n)$ are independent unit-variance Gaussian white noises. The phase $0.6$ is in radians.
 
-The four secondary paths are prescribed 3-tap FIRs. Tap 0 is 0, so the loudspeaker and the error sensor are one sample apart. The model used to filter the reference is exactly this true path:
+The four secondary paths are prescribed 3-tap FIRs. Sample 0 is 0, so the loudspeaker and the error sensor are one sample apart. The model used to filter the reference is exactly this true path:
 
 $$
 \begin{aligned}
@@ -349,7 +349,7 @@ Waveforms are the last $150\,\mathrm{ms}$. The power curves are the error power 
 
 **The four control filters converge to b.** Dots are $\mathbf{b}_{lp}$, crosses are the control coefficients after $8\,\mathrm{s}$, and each filter uses one color. The four groups from left to right are $(l,p)=(0,0)$, $(0,1)$, $(1,0)$, $(1,1)$. The crosses land on the dots. The coefficient NMSE against $\mathbf{b}_{lp}$ is $1.96\times 10^{-3}$.
 
-**Converged coefficients minus b.** The same colors show the converged coefficients minus $\mathbf{b}_{lp}$. The largest tap difference is about $0.024$, on loudspeaker 1, reference 0, tap $k=1$.
+**Converged coefficients minus b.** The same colors show the converged coefficients minus $\mathbf{b}_{lp}$. The largest difference on one sample is about $0.024$, on loudspeaker 1, reference 0, tap $k=1$.
 
 <a id="notes"></a>
 ## 4. Notes

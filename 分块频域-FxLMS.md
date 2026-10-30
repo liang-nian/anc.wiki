@@ -2,7 +2,7 @@
 
 [English](Partitioned-Frequency-Domain-FxLMS) · [首页](Home)
 
-上一篇：[频域 FxLMS](频域-FxLMS) · 下一篇：[卡尔曼滤波](卡尔曼滤波)
+上一篇：[频域 FxLMS](频域-FxLMS) · 下一篇：[RLS](RLS)
 
 ## 目录
 
@@ -65,7 +65,7 @@ $$
 
 ![单通道前馈时域分块 FxLMS](images/pffxlms_td_flow.png)
 
-接下来就简单了，按照频域 FxLMS 算法的推导，把每一个卷积和相关计算转换到频域的 OLS 计算即可，与频域相比，分块频域算法会增加一个纬度，也就是滤波器块数。具体推导过程此处不做赘述，可以去查阅[频域 FxLMS](频域-FxLMS)。
+接下来就简单了，按照频域 FxLMS 算法的推导，把每一个卷积和相关计算转换到频域的 OLS 计算即可，与频域相比，分块频域算法会增加一个维度，也就是滤波器块数。具体推导过程此处不做赘述，可以去查阅[频域 FxLMS](频域-FxLMS)。
 
 多通道时参考有 $P$ 路，扬声器有 $L$ 路，误差有 $Q$ 路。$H_{lp,c}(k)$ 的前两个下标是扬声器和参考，第三个是段号。
 
@@ -344,4 +344,4 @@ $$
 
 ---
 
-上一篇：[频域 FxLMS](频域-FxLMS) · 下一篇：[卡尔曼滤波](卡尔曼滤波) · [English](Partitioned-Frequency-Domain-FxLMS) · [首页](Home)
+上一篇：[频域 FxLMS](频域-FxLMS) · 下一篇：[RLS](RLS) · [English](Partitioned-Frequency-Domain-FxLMS) · [首页](Home)

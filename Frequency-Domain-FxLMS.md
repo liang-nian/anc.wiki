@@ -342,7 +342,7 @@ $$
 
 `FdfxlmsOutput` takes the DFT of the last $N$ samples of the reference history, multiplies by the updated $H_{lp}(k)$, and after the inverse transform keeps the last $M$ samples as this loudspeaker block.
 
-The simulation script first measures this block's error outside the library, from the loudspeaker history already played, then calls `FdfxlmsCore`. The first $M$ taps of the secondary path are 0, so this block's error is determined by samples that have already been played. When the loudspeaker history is 0, the error is the target signal itself. `FdfxlmsCopyWeights` inverse-transforms $H_{lp}(k)$ and copies the first $M$ real parts. `FdfxlmsDestroy` frees the state.
+The simulation script first measures this block's error outside the library, from the loudspeaker history already played, then calls `FdfxlmsCore`. The first $M$ samples of the secondary path are 0, so this block's error is determined by samples that have already been played. When the loudspeaker history is 0, the error is the target signal itself. `FdfxlmsCopyWeights` inverse-transforms $H_{lp}(k)$ and copies the first $M$ real parts. `FdfxlmsDestroy` frees the state.
 
 <a id="simulation-design"></a>
 ### 3.2 Simulation setup
@@ -351,7 +351,7 @@ The sample rate is $f_s=2000\,\mathrm{Hz}$, $N_{\mathrm{sim}}=16000$, and the ra
 
 The two references use the same orders as the [FxLMS](Filtered-x-LMS) simulation, with the same amplitudes and phases, plus white noise of standard deviation 0.35 on each. The two clean target signals are independent, with standard deviation 0.25.
 
-The first 8 taps of each secondary path are 0, and the last two taps are the original response. The model used to filter the reference is exactly this true path
+The first 8 samples of each secondary path are 0, and the last two samples are the original response. The model used to filter the reference is exactly this true path
 
 $$
 \begin{aligned}
@@ -399,7 +399,7 @@ Waveforms are the last $150\,\mathrm{ms}$. The power curves are the error power 
 
 **The four control filters converge to b.** Dots are $\mathbf{b}_{lp}$, crosses are the control coefficients after $8\,\mathrm{s}$, and each filter uses one color. The four groups from left to right are $(l,p)=(0,0)$, $(0,1)$, $(1,0)$, $(1,1)$. The crosses land on the dots. The coefficient NMSE against $\mathbf{b}_{lp}$ is $4.87\times 10^{-3}$.
 
-**Converged coefficients minus b.** The same colors show the converged coefficients minus $\mathbf{b}_{lp}$. The largest tap difference is about $0.047$, on loudspeaker 1, reference 1, tap $m=1$.
+**Converged coefficients minus b.** The same colors show the converged coefficients minus $\mathbf{b}_{lp}$. The largest difference on one sample is about $0.047$, on loudspeaker 1, reference 1, tap $m=1$.
 
 <a id="notes"></a>
 ## 4. Notes
