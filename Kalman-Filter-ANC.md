@@ -59,17 +59,9 @@ $$
 \mathrm{E}[\mathbf{w}(n)\,v(n)]=\mathbf{0}
 $$
 
-$v(n)$ is also uncorrelated with the state. When the state estimate $\hat{\mathbf{x}}$ has converged to the true state $\mathbf{x}$, the observation produced by this model is $\mathbf{c}^{\mathsf T}\hat{\mathbf{x}}+\mathbf{d}^{\mathsf T}\mathbf{u}$. Subtract it from the actual observation
+$v(n)$ is also uncorrelated with the state. Its variance is $R$. Because the measurement noise is uncorrelated with the state, converging the state cannot remove this noise.
 
-$$
-z-\mathbf{c}^{\mathsf T}\hat{\mathbf{x}}-\mathbf{d}^{\mathsf T}\mathbf{u}
-=\mathbf{c}^{\mathsf T}(\mathbf{x}-\hat{\mathbf{x}})+v
-=v
-$$
-
-Only the measurement noise is left, with variance $R$. Because the measurement noise is uncorrelated with the state, converging the state cannot remove it. That residual is the convergence target of the Kalman-filter model.
-
-Once the model is written down, the state error has to be driven down step by step. The state prediction error and its covariance are
+What we want is the state itself. The state prediction error and its covariance are
 
 $$
 \begin{aligned}
@@ -80,7 +72,7 @@ $$
 
 $\mathbf{P}(n)$ is $N\times N$, symmetric, and positive semidefinite. The initial values are $\hat{\mathbf{x}}(0)$ and $\mathbf{P}(0)$.
 
-The true target state is not known, so this formula cannot be used to compute the error directly. If the target value were available, the whole model would be unnecessary. The Kalman filter instead collects the error from the observation. After $z(n)$ is seen, the quantity to estimate is the state prediction error $\tilde{\mathbf{x}}=\mathbf{x}-\hat{\mathbf{x}}$. Split the observation
+The true target state cannot be read off directly, so the state error has to be estimated from the observation. After $z(n)$ is seen, split the observation
 
 $$
 \begin{aligned}
@@ -95,13 +87,13 @@ $$
 \varepsilon=z-\mathbf{c}^{\mathsf T}\hat{\mathbf{x}}-\mathbf{d}^{\mathsf T}\mathbf{u}=\mathbf{c}^{\mathsf T}\tilde{\mathbf{x}}+v
 $$
 
-Once that error is in hand, the goal is to reduce it. LMS walks the error down by gradient descent. The Kalman filter is more direct: it tries to compensate the error back into the state. $\varepsilon$ is a scalar. A linear estimate of the state prediction error multiplies it by an $N\times 1$ gain, $\widehat{\tilde{\mathbf{x}}}=\mathbf{K}\varepsilon$. Add that correction to the prediction
+This relates the prediction error to the state error. $\varepsilon$ is a scalar. A linear estimate of the state prediction error multiplies it by an $N\times 1$ gain, $\widehat{\tilde{\mathbf{x}}}=\mathbf{K}\varepsilon$. Add that correction to the prediction
 
 $$
 \hat{\mathbf{x}}(n|n)=\hat{\mathbf{x}}(n)+\mathbf{K}(n)\,\varepsilon(n)
 $$
 
-$\mathbf{K}$ is chosen to minimize the mean-square error. Some references derive this step by stepping through a gradient descent, and that reading is awkward. The same optimum comes from setting the matrix gradient to zero. Write the corrected error as $\mathbf{e}=\tilde{\mathbf{x}}-\mathbf{K}\varepsilon$. The mean-square error is
+The iteration of the state in terms of the observation is now in hand, and what remains is the $\mathbf{K}$ that minimizes the mean-square error. Write the loss first. The goal is to reduce the error of the state estimate. Write the corrected error as $\mathbf{e}=\tilde{\mathbf{x}}-\mathbf{K}\varepsilon$. The mean-square loss is
 
 $$
 \begin{aligned}
@@ -114,7 +106,7 @@ J
 \end{aligned}
 $$
 
-Differentiate in $\mathbf{K}$ and set the gradient to $0$
+Take the matrix derivative with respect to $\mathbf{K}$ and set the gradient to $0$
 
 $$
 \frac{\partial J}{\partial\mathbf{K}}
@@ -140,7 +132,7 @@ R_e&=\mathbf{c}^{\mathsf T}\mathbf{P}\mathbf{c}+R\\
 \end{aligned}
 $$
 
-After the current state is updated, the posterior error carries both the state prediction error and the measurement noise
+Once this step's state estimate is in hand, the iteration continues. The state itself steps forward through the transition matrix, but the error steps forward with it, so the propagation of the error has to be modeled as well. The posterior error of the updated state is
 
 $$
 \mathbf{x}(n)-\hat{\mathbf{x}}(n|n)
@@ -174,7 +166,7 @@ $$
 =(\mathbf{I}-\mathbf{K}\mathbf{c}^{\mathsf T})\mathbf{P}
 $$
 
-On the next iteration, the prediction steps the posterior estimate from this iteration through $\mathbf{A}$, and the known input is added as before
+With the state estimate and the error covariance in hand, the iteration can proceed through the state-transition matrix
 
 $$
 \begin{aligned}
@@ -201,7 +193,7 @@ $$
 \end{aligned}
 $$
 
-That is one cycle. Put the time index back. Every new observation runs this set
+That is one cycle. Put the time index back
 
 $$
 \begin{aligned}
@@ -217,13 +209,6 @@ R_e(n)&=R+\mathbf{c}^{\mathsf T}(n)\mathbf{P}(n)\mathbf{c}(n)\\
 +\mathbf{Q}(n)
 \end{aligned}
 $$
-
-Each iteration goes in this order:
-
-1. The previous iteration has already produced the prediction $\hat{\mathbf{x}}(n)$, $\mathbf{P}(n)$.
-2. This iteration sees the observation and forms $\varepsilon(n)$.
-3. The optimal $\mathbf{K}(n)=\mathbf{P}(n)\mathbf{c}(n)/R_e(n)$ produces $\hat{\mathbf{x}}(n|n)$.
-4. That is pushed forward to $\hat{\mathbf{x}}(n+1)$ and $\mathbf{P}(n+1)$ for the next iteration.
 
 <a id="model"></a>
 ## 2. Signal model
@@ -277,7 +262,7 @@ $$
 \mathbf{x}(n)=\begin{bmatrix}\mathbf{w}(n) \cr  \boldsymbol{\psi}(n)\end{bmatrix}
 $$
 
-The fictitious model of the weights multiplies them by $\lambda^{-1/2}$ at each sample, with $0<\lambda\le 1$. $u_o=\mathbf{r}^{\mathsf T}\mathbf{w}$ is a linear function of the state, so it is absorbed into the transition. $u=-y$ is a known input, written on its own as $\mathbf{B}_n\hat{\mathbf{w}}$. The known input $\mathbf{u}$ of section 1 is the weight vector $\hat{\mathbf{w}}$ that is currently playing, with $m=M$. The state equation is
+The fictitious model of the weights multiplies them by $\lambda^{-1/2}$ at each sample, with $0<\lambda\le 1$. $u_o=\mathbf{r}^{\mathsf T}\mathbf{w}$ is a linear function of the state, so it is absorbed into the transition. $u=-y$ is a known input, written on its own as $\mathbf{B}_n\hat{\mathbf{w}}$. The known input $\mathbf{u}$ of section 1 is the loudspeaker value that is currently playing, with $m=M$. The state equation is
 
 $$
 \begin{aligned}
@@ -330,7 +315,7 @@ e(n)
 \end{aligned}
 $$
 
-When $s_0=0$, $\mathbf{d}_n=\mathbf{0}$, and the product $\mathbf{c}_n^{\mathsf T}\mathbf{x}(n)$ is itself the observation with the measurement noise removed, so the error signal is the observation of this model.
+When $s_0=0$, $\mathbf{d}_n=\mathbf{0}$, and the product $\mathbf{c}_n^{\mathsf T}\mathbf{x}(n)$ is itself the observation with the measurement noise removed. It matches the error-signal formula above, so the error signal is the observation of this model.
 
 When $\hat{\mathbf{w}}$ has equalled $\mathbf{w}$ for the last $M_s$ iterations, $u_o+u=0$, and the combined delay line stays at $0$. The observation is only the disturbance
 
@@ -338,7 +323,7 @@ $$
 e(n)=v(n)
 $$
 
-That is the convergence target. The state, the observation vector, the state equation, and the observation are all known, so the update derived above applies directly. The process-noise covariance is taken as $\mathbf{Q}=\mathbf{0}$. $R$ is the measurement-noise variance. In ANC that variance is not known, so it is used as a tuning parameter. $\mathbf{P}(n)$ is the predicted covariance
+This is the target we want to reach. The state, the observation vector, the state equation, and the observation are all known, so the update derived above applies directly. The process-noise covariance is taken as $\mathbf{Q}=\mathbf{0}$. $R$ is the measurement-noise variance. In ANC that variance is not known, so it is used as a tuning parameter. $\mathbf{P}(n)$ is the predicted covariance
 
 $$
 \begin{aligned}
@@ -383,8 +368,6 @@ $$
 +\sum_{q=0}^{Q-1}\mathbf{k}_{lq}(n)\,\varepsilon_q(n)
 \end{aligned}
 $$
-
-$\mathbf{k}_{lq}$ is the block of loudspeaker $l$ in $\mathbf{K}$, column $q$ of the microphones. Every reference tap of one loudspeaker is applied to every error microphone. When $Q=1$, $L=1$, and $P=1$, this set is the same update as the single-channel formulas above. The delay-line shift likewise keeps $\mathbf{A}\hat{\boldsymbol{\psi}}$ and the gain term, and does not write the loudspeaker sample in again.
 
 <a id="example"></a>
 ## 3. Worked example
@@ -578,7 +561,7 @@ In this chapter's simulation the disturbance is the clean target signal that was
 <a id="note-4"></a>
 ### 5.4 Relation to RLS
 
-The two derivations start from completely different points of view, and the iterations they arrive at are still very close. Looking only at the final iteration, the difference between the [RLS](RLS-Algorithm) of the earlier chapter and the Kalman filter here is where the secondary path is modeled.
+The two derivations start from completely different points of view, and the iterations they arrive at are still very close. Looking only at the final iteration, the difference between the [RLS](RLS-Algorithm) of the earlier chapter and the Kalman filter here is where the secondary path is modeled, and that difference seems to show up mainly as compute.
 
 ---
 
